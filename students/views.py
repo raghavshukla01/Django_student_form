@@ -2,8 +2,11 @@ from django.shortcuts import render, redirect
 from .forms import StudentForm
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login
+from django.views.decorators.cache import cache_page
+
 
 # LOGIN VIEW
+@cache_page(300)
 def login_view(request):
     if request.method == 'POST':
         form = AuthenticationForm(data=request.POST)
